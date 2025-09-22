@@ -1,0 +1,368 @@
+import React, { useState } from 'react';
+import { Button } from "/components/ui/button";
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "/components/ui/card";
+import { Input } from "/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+
+interface Product {
+  id: string;
+  title: string;
+  price: number;
+  description: string;
+  image: string;
+  category: string;
+}
+
+const SocialMarketplace: React.FC = () => {
+  const [products, setProducts] = useState<Product[]>([
+    {
+      id: '1',
+      title: 'Zapatillas Deportivas',
+      price: 59.99,
+      description: 'Zapatillas deportivas en perfecto estado, talla 42',
+      image: 'https://placeholder-image-service.onrender.com/image/300x200?prompt=Modern%20sneakers%20on%20a%20clean%20background&id=snkr-001',
+      category: 'Calzado'
+    },
+    {
+      id: '2',
+      title: 'iPhone 12 Pro',
+      price: 299.99,
+      description: 'iPhone 12 Pro 128GB, excelente estado con funda incluida',
+      image: 'https://placeholder-image-service.onrender.com/image/300x200?prompt=iPhone%2012%20Pro%20on%20a%20minimalist%20background&id=iph-002',
+      category: 'Electrónica'
+    },
+    {
+      id: '3',
+      title: 'Silla de Oficina Ergonómica',
+      price: 89.99,
+      description: 'Silla ergonómica casi nueva, perfecta para home office',
+      image: 'https://placeholder-image-service.onrender.com/image/300x200?prompt=Modern%20ergonomic%20office%20chair&id=chr-003',
+      category: 'Hogar'
+    }
+  ]);
+
+  const [newProduct, setNewProduct] = useState({
+    title: '',
+    price: '',
+    description: '',
+    category: ''
+  });
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const { name, value } = e.target;
+    setNewProduct(prev => ({
+      ...prev,
+      [name]: value
+    }));
+  };
+
+  const handlePublishProduct = () => {
+    if (newProduct.title && newProduct.price && newProduct.description) {
+      const product: Product = {
+        id: Date.now().toString(),
+        title: newProduct.title,
+        price: parseFloat(newProduct.price),
+        description: newProduct.description,
+        image: `https://placeholder-image-service.onrender.com/image/300x200?prompt=${encodeURIComponent(newProduct.title)}&id=prod-${Date.now()}`,
+        category: newProduct.category || 'General'
+      };
+      
+      setProducts(prev => [product, ...prev]);
+      setNewProduct({
+        title: '',
+        price: '',
+        description: '',
+        category: ''
+      });
+    }
+  };
+
+  const handleShareToInstagram = (product: Product) => {
+    alert(`¡Producto "${product.title}" compartido en Instagram!`);
+  };
+
+  const handleShareToFacebook = (product: Product) => {
+    alert(`¡Producto "${product.title}" compartido en Facebook!`);
+  };
+
+  return (
+    <div className="min-h-screen bg-background">
+      {/* Header */}
+      <header className="bg-primary text-primary-foreground py-6">
+        <div className="container mx-auto px-4">
+          <div className="flex flex-col md:flex-row justify-between items-center">
+            <div className="text-center md:text-left mb-4 md:mb-0">
+              <h1 className="text-3xl font-bold">Marketplace Social</h1>
+              <p className="text-muted-foreground">Compra y vende lo que quieras</p>
+            </div>
+            
+            <div className="flex space-x-4">
+              <Button variant="secondary" className="flex items-center">
+                <img 
+                  src="https://placeholder-image-service.onrender.com/image/24x24?prompt=Instagram%20logo&id=ig-logo" 
+                  alt="Logo de Instagram" 
+                  className="w-6 h-6 mr-2"
+                />
+                Conectar Instagram
+              </Button>
+              <Button variant="secondary" className="flex items-center">
+                <img 
+                  src="https://placeholder-image-service.onrender.com/image/24x24?prompt=Facebook%20logo&id=fb-logo" 
+                  alt="Logo de Facebook" 
+                  className="w-6 h-6 mr-2"
+                />
+                Conectar Facebook
+              </Button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      {/* Main Content */}
+      <main className="container mx-auto px-4 py-8">
+        {/* Hero Section */}
+        <section className="text-center mb-12">
+          <h2 className="text-4xl font-bold text-foreground mb-4">
+            Tu Marketplace Social
+          </h2>
+          <p className="text-xl text-muted-foreground mb-8">
+            Compra y vende productos directamente a través de Instagram y Facebook
+          </p>
+          
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+            <div className="text-center">
+              <div className="bg-secondary rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                <img 
+                  src="https://placeholder-image-service.onrender.com/image/32x32?prompt=Shopping%20cart%20icon&id=cart-icon" 
+                  alt="Icono de carrito de compras" 
+                  className="w-8 h-8"
+                />
+              </div>
+              <h3 className="font-semibold mb-2">Compra Segura</h3>
+              <p className="text-sm text-muted-foreground">Encuentra productos de calidad</p>
+            </div>
+            
+            <div className="text-center">
+              <div className="bg-secondary rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                <img 
+                  src="https://placeholder-image-service.onrender.com/image/32x32?prompt=Tag%20price%20icon&id=tag-icon" 
+                  alt="Icono de etiqueta de precio" 
+                  className="w-8 h-8"
+                />
+              </div>
+              <h3 className="font-semibold mb-2">Vende Fácil</h3>
+              <p className="text-sm text-muted-foreground">Publica tus productos en segundos</p>
+            </div>
+            
+            <div className="text-center">
+              <div className="bg-secondary rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                <img 
+                  src="https://placeholder-image-service.onrender.com/image/32x32?prompt=Social%20media%20share%20icon&id=share-icon" 
+                  alt="Icono de compartir en redes sociales" 
+                  className="w-8 h-8"
+                />
+              </div>
+              <h3 className="font-semibold mb-2">Comparte</h3>
+              <p className="text-sm text-muted-foreground">Difunde en Instagram y Facebook</p>
+            </div>
+          </div>
+        </section>
+
+        {/* Product Listing */}
+        <section className="mb-12">
+          <div className="flex justify-between items-center mb-8">
+            <h2 className="text-2xl font-bold text-foreground">Productos Destacados</h2>
+            <div className="flex space-x-2">
+              <Button variant="outline">Filtrar</Button>
+              <Button variant="outline">Ordenar</Button>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {products.map((product) => (
+              <Card key={product.id} className="hover:shadow-lg transition-shadow">
+                <CardHeader className="p-0">
+                  <img 
+                    src={product.image} 
+                    alt={`Imagen de ${product.title}`}
+                    className="w-full h-48 object-cover rounded-t-lg"
+                  />
+                </CardHeader>
+                <CardContent className="p-4">
+                  <div className="flex justify-between items-start mb-2">
+                    <CardTitle className="text-lg">{product.title}</CardTitle>
+                    <span className="text-primary font-bold">${product.price}</span>
+                  </div>
+                  <CardDescription className="text-sm mb-4">
+                    {product.description}
+                  </CardDescription>
+                  <span className="inline-block bg-secondary text-secondary-foreground text-xs px-2 py-1 rounded">
+                    {product.category}
+                  </span>
+                </CardContent>
+                <CardFooter className="flex justify-between p-4 pt-0">
+                  <Button variant="outline" size="sm">
+                    Comprar Ahora
+                  </Button>
+                  <div className="flex space-x-2">
+                    <Button 
+                      variant="ghost" 
+                      size="sm"
+                      onClick={() => handleShareToInstagram(product)}
+                    >
+                      <img 
+                        src="https://placeholder-image-service.onrender.com/image/16x16?prompt=Instagram%20share%20icon&id=ig-share" 
+                        alt="Compartir en Instagram" 
+                        className="w-4 h-4"
+                      />
+                    </Button>
+                    <Button 
+                      variant="ghost" 
+                      size="sm"
+                      onClick={() => handleShareToFacebook(product)}
+                    >
+                      <img 
+                        src="https://placeholder-image-service.onrender.com/image/16x16?prompt=Facebook%20share%20icon&id=fb-share" 
+                        alt="Compartir en Facebook" 
+                        className="w-4 h-4"
+                      />
+                    </Button>
+                  </div>
+                </CardFooter>
+              </Card>
+            ))}
+          </div>
+        </section>
+
+        {/* Add Product Form */}
+        <section className="bg-muted p-6 rounded-lg">
+          <h2 className="text-2xl font-bold text-foreground mb-6">Publica tu Producto</h2>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+            <div>
+              <label className="block text-sm font-medium mb-2">Nombre del Producto</label>
+              <Input
+                name="title"
+                value={newProduct.title}
+                onChange={handleInputChange}
+                placeholder="Ej: Zapatillas Nike"
+                className="w-full"
+              />
+            </div>
+            
+            <div>
+              <label className="block text-sm font-medium mb-2">Precio ($)</label>
+              <Input
+                name="price"
+                type="number"
+                value={newProduct.price}
+                onChange={handleInputChange}
+                placeholder="Ej: 59.99"
+                className="w-full"
+              />
+            </div>
+          </div>
+          
+          <div className="mb-6">
+            <label className="block text-sm font-medium mb-2">Categoría</label>
+            <Input
+              name="category"
+              value={newProduct.category}
+              onChange={handleInputChange}
+              placeholder="Ej: Ropa, Electrónica, Hogar"
+              className="w-full"
+            />
+          </div>
+          
+          <div className="mb-6">
+            <label className="block text-sm font-medium mb-2">Descripción</label>
+            <Textarea
+              name="description"
+              value={newProduct.description}
+              onChange={handleInputChange}
+              placeholder="Describe tu producto en detalle..."
+              rows={4}
+              className="w-full"
+            />
+          </div>
+          
+          <div className="flex justify-between items-center">
+            <div className="text-sm text-muted-foreground">
+              Tu producto se publicará y podrás compartirlo en redes sociales
+            </div>
+            <Button onClick={handlePublishProduct} disabled={!newProduct.title || !newProduct.price}>
+              Publicar Producto
+            </Button>
+          </div>
+        </section>
+
+        {/* Social Integration Info */}
+        <section className="mt-12 text-center">
+          <h2 className="text-2xl font-bold text-foreground mb-4">
+            Conecta con tus Redes Sociales
+          </h2>
+          <p className="text-muted-foreground mb-6">
+            Comparte tus productos automáticamente en Instagram y Facebook para llegar a más compradores
+          </p>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div className="bg-secondary p-6 rounded-lg">
+              <div className="flex items-center justify-center mb-4">
+                <img 
+                  src="https://placeholder-image-service.onrender.com/image/48x48?prompt=Instagram%20app%20icon&id=ig-app" 
+                  alt="Aplicación de Instagram" 
+                  className="w-12 h-12"
+                />
+              </div>
+              <h3 className="font-semibold mb-2">Instagram Integration</h3>
+              <p className="text-sm text-muted-foreground">
+                Publica en tu feed y stories automáticamente. Etiqueta productos y recibe mensajes directos.
+              </p>
+            </div>
+            
+            <div className="bg-secondary p-6 rounded-lg">
+              <div className="flex items-center justify-center mb-4">
+                <img 
+                  src="https://placeholder-image-service.onrender.com/image/48x48?prompt=Facebook%20app%20icon&id=fb-app" 
+                  alt="Aplicación de Facebook" 
+                  className="w-12 h-12"
+                />
+              </div>
+              <h3 className="font-semibold mb-2">Facebook Integration</h3>
+              <p className="text-sm text-muted-foreground">
+                Publica en Marketplace y grupos. Conecta con compradores locales mediante Messenger.
+              </p>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      {/* Footer */}
+      <footer className="bg-primary text-primary-foreground py-8 mt-12">
+        <div className="container mx-auto px-4 text-center">
+          <div className="flex justify-center space-x-6 mb-4">
+            <a href="#" className="hover:text-accent transition-colors">
+              <img 
+                src="https://placeholder-image-service.onrender.com/image/24x24?prompt=Instagram%20footer%20icon&id=ig-footer" 
+                alt="Instagram" 
+                className="w-6 h-6"
+              />
+            </a>
+            <a href="#" className="hover:text-accent transition-colors">
+              <img 
+                src="https://placeholder-image-service.onrender.com/image/24x24?prompt=Facebook%20footer%20icon&id=fb-footer" 
+                alt="Facebook" 
+                className="w-6 h-6"
+              />
+            </a>
+          </div>
+          <p className="text-sm text-muted-foreground">
+            © 2024 Marketplace Social. Compra y vende lo que quieras de forma segura.
+          </p>
+        </div>
+      </footer>
+    </div>
+  );
+};
+
+export default SocialMarketplace;
